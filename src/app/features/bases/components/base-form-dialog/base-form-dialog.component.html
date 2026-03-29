@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>Add Knowledge Base</h2>
+<mat-dialog-content [formGroup]="form" class="dialog-content">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>DB Type</mat-label>
+    <mat-select formControlName="db_type">
+      <mat-option value="postgres">Postgres</mat-option>
+      <mat-option value="mongodb">MongoDB</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Connection String</mat-label>
+    <input matInput formControlName="connection_string" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Target Table</mat-label>
+    <input matInput formControlName="target_table" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>PK Column</mat-label>
+    <input matInput formControlName="pk_column" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Problem Column</mat-label>
+    <input matInput formControlName="problem_column" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Solution Column</mat-label>
+    <input matInput formControlName="solution_column" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Classification Column (opcional)</mat-label>
+    <input matInput formControlName="classification_column" placeholder="ex: classification" />
+    <mat-hint>Coluna que representa a categoria do chamado. Usada para filtrar a busca vetorial.</mat-hint>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button (click)="cancel()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="save()" [disabled]="form.invalid">Save</button>
+</mat-dialog-actions>

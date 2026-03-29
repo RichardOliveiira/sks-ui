@@ -1,0 +1,46 @@
+<div class="chat-shell">
+
+  <div class="chat-header">
+    <div class="chat-header-icon">
+      <mat-icon>chat</mat-icon>
+    </div>
+    <div class="chat-header-text">
+      <h2>SKS Chat</h2>
+    </div>
+  </div>
+
+  <div class="chat-messages" #messageContainer>
+    <div
+      *ngFor="let message of messages"
+      class="message-item"
+      [ngClass]="{ 'user-message': message.role === 'user', 'ai-message': message.role === 'ai' }"
+    >
+      <div class="message-bubble">{{ message.content }}</div>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-row">
+      <mat-progress-spinner mode="indeterminate" diameter="20"></mat-progress-spinner>
+      <span>Thinking...</span>
+    </div>
+  </div>
+
+  <div class="chat-input-row">
+    <input
+      class="chat-input"
+      type="text"
+      placeholder="Type your message..."
+      [(ngModel)]="userInput"
+      (keydown.enter)="sendMessage()"
+      autocomplete="off"
+    />
+    <button
+      mat-icon-button
+      class="send-btn"
+      (click)="sendMessage()"
+      [disabled]="isLoading || !userInput.trim()"
+    >
+      <mat-icon>send</mat-icon>
+    </button>
+  </div>
+
+</div>

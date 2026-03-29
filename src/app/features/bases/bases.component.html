@@ -1,0 +1,46 @@
+<div class="bases-container">
+  <mat-card class="header-card">
+    <div>
+      <h2>Knowledge Bases</h2>
+      <p class="subtitle">Manage your external data sources for ingestion</p>
+    </div>
+    <button mat-flat-button color="primary" (click)="openAddDialog()">
+      <mat-icon>add</mat-icon>
+      Add New Base
+    </button>
+  </mat-card>
+
+  <div *ngIf="loading" class="loading-state">
+    <mat-progress-spinner mode="indeterminate" diameter="34"></mat-progress-spinner>
+  </div>
+
+  <mat-card *ngIf="!loading && bases.length === 0" class="empty-card">
+    <p>No knowledge bases registered yet.</p>
+  </mat-card>
+
+  <div class="bases-grid" *ngIf="!loading && bases.length > 0">
+    <mat-card class="base-card" *ngFor="let base of bases">
+      <div class="base-header">
+        <div class="base-id">ID #{{ base.id }}</div>
+        <mat-chip [color]="getChipColor(base.status)" selected>
+          {{ base.status || 'pending' }}
+        </mat-chip>
+      </div>
+      <div class="base-body">
+        <p><strong>DB Type:</strong> {{ base.db_type }}</p>
+        <p><strong>Target Table:</strong> {{ base.target_table }}</p>
+      </div>
+      <div class="base-actions">
+        <button mat-icon-button color="primary" [disabled]="base.status === 'processing'">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="delete(base.id)" [disabled]="base.status === 'processing'">
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button mat-icon-button color="accent" *ngIf="base.status === 'ready'" (click)="retrain(base.id)">
+          <mat-icon>sync</mat-icon>
+        </button>
+      </div>
+    </mat-card>
+  </div>
+</div>
